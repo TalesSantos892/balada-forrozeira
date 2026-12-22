@@ -49,6 +49,15 @@
    gallery.replaceChildren();
    m.galeria.forEach((item,i)=>{
      if(!item)return;
+     if(typeof item==='object'&&item.tipo==='instagram'){
+       const match=String(item.url||'').trim().match(/^https:\/\/(?:www\.)?instagram\.com\/reel\/([A-Za-z0-9_-]{1,64})\/?(?:\?[^#]*)?(?:#.*)?$/i);
+       if(!match)return;
+       const url='https://www.instagram.com/reel/'+match[1]+'/';
+       const card=document.createElement('div');card.className='gallery-reel';
+       const frame=document.createElement('iframe');frame.title='Reel da Balada Forrozeira '+(i+1);frame.loading='lazy';frame.allow='autoplay; encrypted-media; fullscreen';frame.allowFullscreen=true;frame.src=url+'embed/';
+       const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver no Instagram ↗';
+       card.append(frame,link);gallery.append(card);return;
+     }
      const isVideo=typeof item==='object'&&item.tipo==='video';
      const src=typeof item==='string'?item:(isVideo?item.arquivo:item.imagem);
      if(typeof src!=='string'||!src.startsWith('assets/')||!/^[a-zA-Z0-9_.-]+$/.test(src.slice(7)))return;
