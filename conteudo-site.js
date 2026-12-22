@@ -58,7 +58,7 @@
        const card=document.createElement('div');card.className='gallery-reel';
        const frame=document.createElement('iframe');frame.title='Reel da Balada Forrozeira '+(i+1);frame.loading='lazy';frame.allow='autoplay; encrypted-media; fullscreen';frame.allowFullscreen=true;frame.src=url+'embed/';
        const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver no Instagram ↗';
-       card.append(frame,link);reels.append(card);return;
+       const viewport=document.createElement('div');viewport.className='gallery-reel-window';viewport.append(frame);card.append(viewport,link);reels.append(card);return;
      }
      const isVideo=typeof item==='object'&&item.tipo==='video';
      const src=typeof item==='string'?item:(isVideo?item.arquivo:item.imagem);
