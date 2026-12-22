@@ -49,6 +49,20 @@
    gallery.replaceChildren();
    const oldReels=document.querySelector('#galeria .gallery-reels');if(oldReels)oldReels.remove();
    const reels=document.createElement('div');reels.className='gallery-reels';gallery.after(reels);
+   // Cross-origin Instagram frames do not expose a reliable pause API.
+   // Detect focus entering another frame and reset the previous embed.
+   let activeReel=null;
+   const selectReel=frame=>{
+     if(!frame||!reels.contains(frame)||frame===activeReel)return;
+     if(activeReel&&activeReel.isConnected)activeReel.src=activeReel.getAttribute('src');
+     activeReel=frame;
+   };
+   const checkReel=()=>{const el=document.activeElement;if(el&&el.tagName==='IFRAME')selectReel(el)};
+   window.addEventListener('blur',()=>setTimeout(checkReel,0));
+   reels.addEventListener('focusin',checkReel);
+   // Focus can change between cross-origin frames without another window blur.
+   setInterval(()=>{if(!document.hidden)checkReel()},150);
+
    m.galeria.forEach((item,i)=>{
      if(!item)return;
      if(typeof item==='object'&&item.tipo==='instagram'){
