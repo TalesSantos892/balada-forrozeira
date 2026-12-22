@@ -2,7 +2,7 @@
 const tabs=[
  ['agenda','Agenda de shows','Gerencie as datas. Sem eventos, o site exibe a mensagem “EM BREVE NOVAS DATAS E EVENTOS”.'],
  ['biografia','Biografia','Edite o texto mantendo o destaque O RECOMEÇO.'],
- ['galeria','Galeria','Gerencie fotos WebP e até três vídeos MP4 na mesma galeria.'],
+ ['galeria','Galeria','Gerencie fotos, vídeos MP4 e Reels do Instagram na mesma galeria.'],
  ['videos','Vídeos e fotos','Atualize os caminhos dos arquivos de mídia, sem alterar o layout.'],
  ['plataformas','Nossa Música','Organize os cartões das plataformas de música.'],
  ['destaque','Vídeo do YouTube','Escolha a miniatura de um link do YouTube ou um vídeo MP4 otimizado.'],
@@ -33,8 +33,9 @@ function render(){
  }else if(active==='galeria'){
  const entries=Array.isArray(m.galeria)?m.galeria:[];
  const count=entries.filter(x=>x&&typeof x==='object'&&x.tipo==='video').length;
- h='<h2>Palco & Energia — Fotos e vídeos</h2><p class="help">Fotos são convertidas para WebP. Você pode adicionar até três MP4s já otimizados. Até 3 MB, o painel envia diretamente; arquivos maiores precisam ser incluídos manualmente em assets no GitHub.</p>'
+ h='<h2>Palco & Energia — Fotos e vídeos</h2><p class="help">Cole links públicos de Reels do Instagram. Fotos são convertidas para WebP. Você pode adicionar até três MP4s já otimizados. Até 3 MB, o painel envia diretamente; arquivos maiores precisam ser incluídos manualmente em assets no GitHub.</p>'
  +list(entries,(item,i)=>{
+  if(item&&item.tipo==='instagram')return card('Instagram Reel '+(i+1),field('Link do Reel',item.url,'midia.galeria.'+i+'.url','url'),'midia.galeria.'+i);
   const isVideo=item&&typeof item==='object'&&item.tipo==='video';
   const path=isVideo?'midia.galeria.'+i+'.arquivo':'midia.galeria.'+i;
   const value=isVideo?item.arquivo:item;
@@ -42,7 +43,7 @@ function render(){
   const preview=value?(isVideo?'<video class="preview" src="../'+esc(value)+'" controls preload="metadata" playsinline></video>':'<img class="preview" src="../'+esc(value)+'" alt="Prévia">'):'';
   return card((isVideo?'Vídeo ':'Foto ')+(i+1),field(isVideo?'Caminho do MP4':'Caminho da imagem',value,path)+uploader+preview,'midia.galeria.'+i);
  })
- +'<div class="actions"><button class="add" id="add-photo">+ Adicionar foto</button>'
+ +'<div class="actions"><button class="add" id="add-photo">+ Adicionar foto</button><button class="add" id="add-gallery-instagram">+ Adicionar vídeo do Instagram</button>'
  +(count<3?'<button class="add" id="add-gallery-video">+ Adicionar MP4 ('+count+'/3)</button>':'<p class="help">Limite de três MP4s atingido. Exclua um para adicionar outro.</p>')+'</div>';
  }else if(active==='videos'){
  h='<h2>Imagens e vídeos</h2>'+[['foto_abertura','Foto de abertura'],['foto_biografia','Foto da biografia'],['foto_presskit','Foto do Press Kit'],['video_fundo','Vídeo de fundo'],['video_youtube','Vídeo de destaque']].map(([key,label])=>field(label,m[key],`midia.${key}`)+(key.startsWith('foto_')?`<label class='field'><span>Converter nova foto para WebP</span><input type='file' accept='image/*' data-image-upload='midia.${key}'></label>`:'')).join('')+'<p class="help">Para substituir arquivos de mídia, eles também precisam ser incluídos na pasta assets na etapa de publicação.</p>';
@@ -73,6 +74,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-tab]');if(t){active=t.dataset.tab;render();return}
  const r=e.target.closest('[data-remove]');if(r){remove(r.dataset.remove);return}
  if(e.target.id==='add-photo'){data.midia.galeria.push('');render();return}
+ if(e.target.id==='add-gallery-instagram'){if(data.midia.galeria.length>=100){$('#notice').textContent='Limite de 100 itens na galeria.';return}data.midia.galeria.push({tipo:'instagram',url:''});render();return}
  if(e.target.id==='add-gallery-video'){
   const n=data.midia.galeria.filter(x=>x&&typeof x==='object'&&x.tipo==='video').length;
   if(n>=3){$('#notice').textContent='Limite de três vídeos MP4 na galeria.';return}
