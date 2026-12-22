@@ -47,6 +47,8 @@
  const gallery=document.querySelector('.gallery-grid');
  if(gallery&&Array.isArray(m.galeria)){
    gallery.replaceChildren();
+   const oldReels=document.querySelector('#galeria .gallery-reels');if(oldReels)oldReels.remove();
+   const reels=document.createElement('div');reels.className='gallery-reels';gallery.after(reels);
    m.galeria.forEach((item,i)=>{
      if(!item)return;
      if(typeof item==='object'&&item.tipo==='instagram'){
@@ -56,7 +58,7 @@
        const card=document.createElement('div');card.className='gallery-reel';
        const frame=document.createElement('iframe');frame.title='Reel da Balada Forrozeira '+(i+1);frame.loading='lazy';frame.allow='autoplay; encrypted-media; fullscreen';frame.allowFullscreen=true;frame.src=url+'embed/';
        const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver no Instagram ↗';
-       card.append(frame,link);gallery.append(card);return;
+       card.append(frame,link);reels.append(card);return;
      }
      const isVideo=typeof item==='object'&&item.tipo==='video';
      const src=typeof item==='string'?item:(isVideo?item.arquivo:item.imagem);
