@@ -53,7 +53,23 @@
     "video_youtube": "assets/palco.mp4",
     "galeria": [
       "assets/IMG_4967.jpeg",
-      "assets/IMG_4966.jpeg"
+      "assets/IMG_4966.jpeg",
+      {
+        "tipo": "instagram",
+        "url": "https://www.instagram.com/reel/DeNStw9treS/"
+      },
+      {
+        "tipo": "instagram",
+        "url": "https://www.instagram.com/reel/Dg0pUUDNbqV/"
+      },
+      {
+        "tipo": "instagram",
+        "url": "https://www.instagram.com/reel/Dgz9YSYx515/"
+      },
+      {
+        "tipo": "instagram",
+        "url": "https://www.instagram.com/reel/Dgfb_RItXUG/"
+      }
     ],
     "playlist": [
       {

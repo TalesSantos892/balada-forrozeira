@@ -522,5 +522,16 @@ const PLATAFORMAS_MUSICA = [
  });
 })();
 </script>
+<style>
+#galeria .gallery-reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
+#galeria .gallery-reels:empty{display:none}
+#galeria .gallery-reel{min-width:0;display:flex;flex-direction:column;align-items:center;background:#11110f}
+#galeria .gallery-reel-window{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#080807;container-type:inline-size}
+#galeria .gallery-reel iframe{position:absolute;display:block;width:141%;max-width:none;height:250%;left:-20.5%;top:-9%;border:0;background:#080807}
+
+#galeria .gallery-reel a{display:block;flex:none;padding:9px 12px;color:var(--yellow);font-size:12px;font-weight:700;text-align:center}
+@media(max-width:1000px){#galeria .gallery-reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#galeria .gallery-reels{grid-template-columns:minmax(0,1fr);max-width:440px;margin-inline:auto}}
+</style>
 <script src="conteudo-site.js" defer></script>
 </body></html>

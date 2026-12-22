@@ -72,6 +72,10 @@ function validate(d){if(!d||typeof d!=='object'||Array.isArray(d))throw Error('J
    }else if(item&&typeof item==='object'&&!Array.isArray(item)&&item.tipo==='video'){
     videos++;
     if(typeof item.arquivo!=='string'||!item.arquivo.startsWith('assets/')||!/^[-a-zA-Z0-9_.]+[.]mp4$/i.test(item.arquivo.slice(7)))throw Error('Caminho do MP4 inválido');
+   }else if(item&&typeof item==='object'&&!Array.isArray(item)&&item.tipo==='instagram'){
+    const match=typeof item.url==='string'&&item.url.length<=2000&&item.url.trim().match(/^https:\/\/(?:www\.)?instagram\.com\/reel\/([A-Za-z0-9_-]{1,64})\/?(?:\?[^#]*)?(?:#.*)?$/i);
+    if(!match)throw Error('Informe um link válido de Reel do Instagram');
+    item.url='https://www.instagram.com/reel/'+match[1]+'/';
    }else throw Error('Tipo de mídia da galeria não permitido');
   }
   if(videos>3)throw Error('Máximo de 3 vídeos MP4 na galeria');
